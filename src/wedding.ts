@@ -62,8 +62,13 @@ export const wedding = {
   rsvp: {
     /** YYYY-MM-DD */
     deadline: '2027-08-31',
-    /** Where replies go (src/lib/rsvp): 'appsScript' = form → Google Sheet + email; 'matrimonioCom' = button to your matrimonio.com RSVP page */
-    adapter: 'appsScript' as RsvpAdapterId,
+    /**
+     * Where replies go (src/lib/rsvp):
+     * 'email' = the form opens the guest's mail app, addressed to VITE_RSVP_EMAIL (see docs/setup.md);
+     * 'appsScript' = form → Google Sheet + email, no mail app needed;
+     * 'matrimonioCom' = button to your matrimonio.com RSVP page
+     */
+    adapter: 'email' as RsvpAdapterId,
     /** Google Apps Script web app URL (see docs/setup.md) */
     appsScriptUrl: 'TODO',
     /** RSVP page of your matrimonio.com wedding site */

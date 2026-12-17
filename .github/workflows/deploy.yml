@@ -33,6 +33,7 @@ jobs:
         env:
           VITE_IBAN: ${{ secrets.VITE_IBAN }}
           VITE_IBAN_HOLDER: ${{ secrets.VITE_IBAN_HOLDER }}
+          VITE_RSVP_EMAIL: ${{ secrets.VITE_RSVP_EMAIL }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

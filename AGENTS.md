@@ -15,11 +15,10 @@ Static one-page wedding website, hosted on GitHub Pages at https://daniele-nicol
 - `src/sections.tsx`: section factory (`registry`, `createSection`)
 - `src/components/sections/`: one component per section (Hero, Story, Day, Rsvp, Gifts, Faq)
 - `src/components/rsvp/`: RSVP form (numbered sections: details, attendance with adult/child steppers, guests, dietary needs, message), guest cards, dietary fields, form controls
-- `src/lib/rsvp/`: RSVP adapter layer (`createRsvpAdapter()`): `appsScript` (Google Sheet + tagged email), `matrimonioCom` (link only), `devLog` (dev only); submission types and field formatting
+- `src/lib/rsvp/`: RSVP adapter layer (`createRsvpAdapter()`): `email` (opens the guest's mail app, to `VITE_RSVP_EMAIL`), `appsScript` (Google Sheet + tagged email), `matrimonioCom` (link only), `devLog` (dev only); submission types and field formatting
 - `src/components/layout/`: Header and Footer
 - `src/components/ui/`: shared pieces (Section with per-section icons, Reveal, LinkButton, MapEmbed, Countdown, LanguageSwitch, BackToTop)
 - `src/lib/format.ts`: `isSet`, dates, IBAN, asset and Google Maps URLs (`placeQuery`)
-- `src/lib/smoothScroll.ts`: slow eased scroll for every in-page `#id` link (`useSmoothAnchors` in `App.tsx`); no CSS `scroll-smooth`
 - `src/lib/calendar.ts`: Google Calendar link and `.ics` file
 - `src/lib/geo.ts`: walking distance estimates and walking route links
 - `src/theme.css`: all colors and fonts
@@ -68,7 +67,7 @@ Static one-page wedding website, hosted on GitHub Pages at https://daniele-nicol
 ## Privacy
 - The repository is public: no guest list, phone numbers or secrets
 - IBAN and account holder come only from `VITE_IBAN` / `VITE_IBAN_HOLDER` (GitHub secrets, local `.env.local`); never commit them
-- RSVP answers go to a Google Sheet through an Apps Script web app (`rsvp.adapter: 'appsScript'`, `rsvp.appsScriptUrl`), which also emails a notification whose subject starts with `rsvp.emailTag`; or guests reply on matrimonio.com (`rsvp.adapter: 'matrimonioCom'`, `rsvp.matrimonioComUrl`). Never store answers in the repo; the notification address lives only in the Apps Script
+- RSVP answers go by email from the guest's mail app (`rsvp.adapter: 'email'`, address only in `VITE_RSVP_EMAIL`, never committed), or to a Google Sheet through an Apps Script web app (`rsvp.adapter: 'appsScript'`, `rsvp.appsScriptUrl`), which also emails a notification whose subject starts with `rsvp.emailTag`; or guests reply on matrimonio.com (`rsvp.adapter: 'matrimonioCom'`, `rsvp.matrimonioComUrl`). Never store answers in the repo; the notification address lives only in the Apps Script
 - matrimonio.com has no public API: do not scrape or call its private endpoints
 - Keep the `noindex` robots meta tag in `index.html`
 

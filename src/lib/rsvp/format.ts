@@ -31,3 +31,27 @@ export const toFields = (s: RsvpSubmission): Record<string, string> => ({
     : '',
   message: s.message,
 })
+
+/** Same subject as the Apps Script email, so one mail filter catches both. */
+export const mailSubject = (s: RsvpSubmission, tag: string): string =>
+  `[${tag}] ${s.name} — ${s.attending ? `Sì — ${s.adults} adulti, ${s.children} bambini` : 'No'}`
+
+const labels: Record<string, string> = {
+  name: 'Name',
+  email: 'Email',
+  attending: 'Attending',
+  adults: 'Adults',
+  children: 'Children',
+  guests: 'Guests',
+  dietary: 'Dietary needs',
+  message: 'Message',
+  lang: 'Language',
+  submittedAt: 'Sent',
+}
+
+/** Plain-text email body: one block per field, empty fields skipped. */
+export const mailBody = (s: RsvpSubmission): string =>
+  Object.entries(toFields(s))
+    .filter(([, value]) => value.trim() !== '')
+    .map(([key, value]) => (value.includes('\n') ? `${labels[key] ?? key}:\n${value}` : `${labels[key] ?? key}: ${value}`))
+    .join('\n\n')

@@ -1,8 +1,8 @@
-import { Baby, Check, Heart, LoaderCircle, Send, Users, X } from 'lucide-react'
+import { Baby, Check, Heart, LoaderCircle, Mail, MailCheck, Send, Users, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useLanguage, useT } from '../../i18n.tsx'
-import type { Guest, RsvpAdapter } from '../../lib/rsvp/index.ts'
+import type { Guest, RsvpAdapter, RsvpSubmission } from '../../lib/rsvp/index.ts'
 import { wedding } from '../../wedding.ts'
 import { buttonBase } from '../ui/LinkButton.tsx'
 import { easeOut } from '../ui/Reveal.tsx'
@@ -44,6 +44,8 @@ const text = {
     sending: 'Invio…',
     thanksYes: 'Grazie! Non vediamo l’ora di festeggiare con te.',
     thanksNo: 'Grazie per avercelo detto, ci mancherai.',
+    mailApp: 'Si è aperta la tua app di posta con la risposta già scritta: premi Invia per completare.',
+    reopen: 'Apri di nuovo l’email',
     again: 'Invia un’altra risposta',
     error: 'Invio non riuscito. Controlla la connessione e riprova.',
     notReady: 'Il modulo sarà attivo a breve.',
@@ -78,6 +80,8 @@ const text = {
     sending: 'Sending…',
     thanksYes: 'Thank you! We can’t wait to celebrate with you.',
     thanksNo: 'Thank you for letting us know, we’ll miss you.',
+    mailApp: 'Your mail app has opened with your reply already written: press Send to finish.',
+    reopen: 'Open the email again',
     again: 'Send another reply',
     error: 'Sending failed. Check your connection and try again.',
     notReady: 'The form will be available soon.',
@@ -98,6 +102,7 @@ export function RsvpForm({ adapter }: { adapter: Extract<RsvpAdapter, { kind: 's
   const [message, setMessage] = useState('')
   const [honeypot, setHoneypot] = useState('')
   const [status, setStatus] = useState<Status>('idle')
+  const [lastSubmission, setLastSubmission] = useState<RsvpSubmission | null>(null)
   const [showErrors, setShowErrors] = useState(false)
 
   const coming = attending === 'yes'
@@ -139,7 +144,7 @@ export function RsvpForm({ adapter }: { adapter: Extract<RsvpAdapter, { kind: 's
 
     setStatus('sending')
     try {
-      await adapter.send({
+      const submission: RsvpSubmission = {
         submittedAt: new Date().toISOString(),
         lang,
         name,
@@ -150,7 +155,9 @@ export function RsvpForm({ adapter }: { adapter: Extract<RsvpAdapter, { kind: 's
         guests: coming ? everyone : [],
         message,
         honeypot,
-      })
+      }
+      await adapter.send(submission)
+      setLastSubmission(submission)
       setStatus('sent')
     } catch {
       setStatus('error')
@@ -175,9 +182,27 @@ export function RsvpForm({ adapter }: { adapter: Extract<RsvpAdapter, { kind: 's
           <Heart aria-hidden="true" className="size-6 fill-current" strokeWidth={1.5} />
         </motion.span>
         <p className="font-title text-4xl leading-tight md:text-5xl">{coming ? t.thanksYes : t.thanksNo}</p>
-        <button type="button" onClick={reset} className={`${buttonBase} mt-8 border border-surface/40 hover:bg-surface hover:text-ink`}>
-          {t.again}
-        </button>
+        {adapter.opensMailApp && (
+          <p className="mt-6 flex max-w-xl items-start gap-3 leading-relaxed text-surface/80">
+            <MailCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-secondary" strokeWidth={1.5} />
+            {t.mailApp}
+          </p>
+        )}
+        <div className="mt-8 flex flex-wrap gap-3">
+          {adapter.opensMailApp && lastSubmission && (
+            <button
+              type="button"
+              onClick={() => void adapter.send(lastSubmission)}
+              className={`${buttonBase} bg-surface text-ink hover:bg-secondary`}
+            >
+              <Mail aria-hidden="true" className="size-4" strokeWidth={1.5} />
+              {t.reopen}
+            </button>
+          )}
+          <button type="button" onClick={reset} className={`${buttonBase} border border-surface/40 hover:bg-surface hover:text-ink`}>
+            {t.again}
+          </button>
+        </div>
       </motion.div>
     )
   }

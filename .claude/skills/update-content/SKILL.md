@@ -15,7 +15,7 @@ Where things live:
 
 Rules:
 - Use exactly what the user gave. Anything missing stays `'TODO'`; list the remaining TODOs at the end (`grep -rn TODO src`).
-- Setting a venue or parking `address` turns on its map and direction buttons; `rsvp.appsScriptUrl` turns on the form (adapter `appsScript`); `rsvp.deadline` shows the deadline in the timeline, form and footer; `rsvp.adapter: 'matrimonioCom'` with `rsvp.matrimonioComUrl` replaces the form with a button. Changing `rsvp.emailTag` breaks the Gmail filter described in `docs/setup.md`.
+- Setting a venue or parking `address` turns on its map and direction buttons; `VITE_RSVP_EMAIL` turns on the form with adapter `email` (default), `rsvp.appsScriptUrl` with adapter `appsScript`; `rsvp.deadline` shows the deadline in the timeline, form and footer; `rsvp.adapter: 'matrimonioCom'` with `rsvp.matrimonioComUrl` replaces the form with a button. Changing `rsvp.emailTag` breaks the Gmail filter described in `docs/setup.md`.
 - Photos: put them in `public/images/` (under 300 KB; hero landscape about 1920px wide), update `photos` with `src`, `width`, `height`, fill the alt texts in both languages (`Hero.tsx`, `Story.tsx`) and delete the `example-*` files you replaced.
 - Lorem ipsum marks copy still to write (`grep -rn lorem src`); replace it in both languages and drop its `TODO` comment.
 - The repo is public: refuse phone numbers and guest names.

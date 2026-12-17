@@ -17,10 +17,18 @@ Replies go through an adapter (`src/lib/rsvp/`), picked by `rsvp.adapter` in `sr
 
 | Adapter | What guests see | Where replies go |
 |---|---|---|
-| `appsScript` (default) | The form on this site: attendance, adults and children, a name per guest, intolerances and allergies per guest | A row in your Google Sheet **and** an email to your dedicated mailbox |
+| `email` (default) | The form on this site; on send, their mail app opens with the reply already written | An email from the guest to `VITE_RSVP_EMAIL`, once they press Send |
+| `appsScript` | The same form; it is sent directly, no mail app needed | A row in your Google Sheet **and** an email to your dedicated mailbox |
 | `matrimonioCom` | A button to `rsvp.matrimonioComUrl` | The RSVP page of your matrimonio.com wedding site, which updates its guest list |
 
-While `appsScriptUrl` is `TODO`, `npm run dev` uses a dev adapter that logs replies in the browser console, so you can try the form. The published site shows "available soon".
+### `email` adapter
+
+1. Put your dedicated mailbox in `.env.local`: `VITE_RSVP_EMAIL=...` (git-ignored).
+2. On GitHub: Settings → Secrets and variables → Actions → add the secret `VITE_RSVP_EMAIL`. The deploy workflow passes it to the build.
+
+The address is not in the repository, but it is visible in the published page (a `mailto:` link always is). Downsides: the guest must press Send, and on a computer without a mail app nothing opens; the thank-you screen has a button to open the email again. For replies that arrive without the guest's mail app, switch to `appsScript`.
+
+While `VITE_RSVP_EMAIL` (adapter `email`) or `appsScriptUrl` (adapter `appsScript`) is not set, `npm run dev` uses a dev adapter that logs replies in the browser console, so you can try the form. The published site shows "available soon".
 
 ### Why there is no matrimonio.com API connector
 

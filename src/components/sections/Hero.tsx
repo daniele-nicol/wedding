@@ -2,7 +2,7 @@ import { ChevronDown, Heart, Pause, Play } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type Variants } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useLanguage, useT } from '../../i18n.tsx'
-import { assetUrl, formatLongDate, formatShortDate, isSet, parseDate } from '../../lib/format.ts'
+import { assetUrl, formatLongDate, isSet, parseDate } from '../../lib/format.ts'
 import { wedding } from '../../wedding.ts'
 import { Countdown } from '../ui/Countdown.tsx'
 import { easeOut } from '../ui/Reveal.tsx'
@@ -71,7 +71,6 @@ export function Hero() {
   const photo = photos[index]
   const date = parseDate(wedding.date)
   const [first, second] = wedding.partners
-  const marquee = `${wedding.partners.join(' & ')} ✦ ${formatShortDate(wedding.date)} ✦ `
 
   return (
     <section
@@ -80,7 +79,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-svh flex-col overflow-hidden text-surface"
     >
-      <motion.div style={{ y: backgroundY }} className="absolute inset-0 -z-20 scale-110">
+      <motion.div style={{ y: backgroundY }} className="absolute inset-0 -z-20 scale-110 will-change-transform">
         {photo ? (
           <AnimatePresence initial={false}>
             <motion.img
@@ -90,13 +89,11 @@ export function Hero() {
               width={photo.width}
               height={photo.height}
               fetchPriority={index === 0 ? 'high' : 'auto'}
-              initial={{ opacity: 0, scale: 1.08 }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                transition: { opacity: { duration: 1.6, ease: 'easeInOut' }, scale: { duration: SLIDE_MS / 1000 + 1.6, ease: 'linear' } },
-              }}
-              exit={{ opacity: 0, transition: { duration: 1.6, ease: 'easeInOut' } }}
+              // Opacity only: cheap to animate on phones
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.4, ease: 'easeInOut' }}
               className="absolute inset-0 size-full object-cover object-center"
             />
           </AnimatePresence>
@@ -197,33 +194,19 @@ export function Hero() {
               <ChevronDown aria-hidden="true" className="size-5" strokeWidth={1.5} />
             </motion.span>
           </a>
-
-          {photos.length > 1 && (
-            <p aria-hidden="true" className="justify-self-end font-title text-lg tabular-nums italic opacity-80">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={index}
-                  className="inline-block"
-                  initial={{ y: 12, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -12, opacity: 0 }}
-                  transition={{ duration: 0.4, ease: easeOut }}
-                >
-                  {String(index + 1).padStart(2, '0')}
-                </motion.span>
-              </AnimatePresence>
-              <span className="opacity-60"> / {String(photos.length).padStart(2, '0')}</span>
-            </p>
-          )}
         </motion.div>
       </motion.div>
 
-      <div aria-hidden="true" className="overflow-hidden border-t border-surface/15 bg-primary-strong py-3">
-        <p className="flex w-max font-title text-lg whitespace-nowrap italic motion-safe:animate-[marquee_45s_linear_infinite]">
-          <span>{marquee.repeat(6)}</span>
-          <span>{marquee.repeat(6)}</span>
-        </p>
-      </div>
+      {/* The next section (Story, tone 'surface') rises over the photo like a sheet */}
+      <motion.div
+        aria-hidden="true"
+        initial={{ y: '100%' }}
+        animate={{ y: 0 }}
+        transition={{ duration: 1.2, delay: 0.9, ease: easeOut }}
+        className="relative h-8 md:h-12"
+      >
+        <div className="absolute inset-x-0 bottom-0 h-full rounded-t-[2rem] bg-surface md:rounded-t-[3rem]" />
+      </motion.div>
     </section>
   )
 }

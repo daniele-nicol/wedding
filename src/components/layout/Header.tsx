@@ -1,5 +1,5 @@
 import { ArrowRight, MailOpen, Menu, X } from 'lucide-react'
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useT, type Localized } from '../../i18n.tsx'
 import { navItems, type NavId } from '../../sectionOrder.ts'
@@ -29,9 +29,6 @@ export function Header() {
   const t = useT(text)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll()
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -109,13 +106,6 @@ export function Header() {
           </button>
         </div>
       </div>
-
-      {/* Reading progress */}
-      <motion.div
-        aria-hidden="true"
-        style={{ scaleX: reduce ? scrollYProgress : progress }}
-        className={`absolute inset-x-0 bottom-0 h-px origin-left bg-primary motion-safe:transition-opacity ${solid && !menuOpen ? 'opacity-100' : 'opacity-0'}`}
-      />
 
       <AnimatePresence>
         {menuOpen && (

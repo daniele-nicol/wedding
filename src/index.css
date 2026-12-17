@@ -2,17 +2,10 @@
 @import './theme.css';
 
 @layer base {
-  /* Sections get focus after an in-page link: no outline on the whole block */
-  [tabindex='-1']:focus {
-    @apply outline-none;
+  html {
+    @apply motion-safe:scroll-smooth;
   }
   body {
     @apply bg-surface font-body text-ink antialiased;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
   }
 }

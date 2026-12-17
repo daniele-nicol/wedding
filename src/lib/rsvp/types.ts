@@ -39,5 +39,12 @@ export interface RsvpSubmission {
  * a `link` adapter replaces the form with a button to an external RSVP page.
  */
 export type RsvpAdapter =
-  | { kind: 'submit'; id: string; ready: boolean; send: (submission: RsvpSubmission) => Promise<void> }
+  | {
+      kind: 'submit'
+      id: string
+      ready: boolean
+      /** The reply is not sent yet: the guest's mail app opens and they press Send */
+      opensMailApp?: boolean
+      send: (submission: RsvpSubmission) => Promise<void>
+    }
   | { kind: 'link'; id: string; ready: boolean; url: string }
