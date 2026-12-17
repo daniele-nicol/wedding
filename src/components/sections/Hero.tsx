@@ -11,13 +11,13 @@ const text = {
   it: {
     eyebrow: 'Ci sposiamo',
     dateLabel: 'Save the date',
-    imageAlt: 'Foto di esempio: una lunga tavola apparecchiata con candele, barattoli di vetro e rami verdi',
+    imageAlt: 'Foto di esempio: il lago di Como tra le montagne, con raggi di sole tra le nuvole',
     scroll: 'Scopri di più',
   },
   en: {
     eyebrow: 'We’re getting married',
     dateLabel: 'Save the date',
-    imageAlt: 'Example photo: a long dinner table set with candles, glass jars and green branches',
+    imageAlt: 'Example photo: Lake Como between the mountains, with sunbeams through the clouds',
     scroll: 'Discover more',
   },
 }

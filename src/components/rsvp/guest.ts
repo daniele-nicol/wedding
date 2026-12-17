@@ -1,21 +1,10 @@
-export const diets = ['vegetarian', 'vegan', 'pescatarian'] as const
-export const allergens = ['gluten', 'lactose', 'eggs', 'nuts', 'peanuts', 'fish', 'shellfish', 'soy', 'sesame'] as const
+import type { Guest } from '../../lib/rsvp/index.ts'
 
-export type Diet = (typeof diets)[number]
-export type Allergen = (typeof allergens)[number]
-/** Every guest must answer: '' = not answered yet */
-export type DietaryAnswer = '' | 'none' | 'some'
+export const newGuest = (kind: Guest['kind']): Guest => ({ kind, name: '', age: '', dietary: '', diet: null, allergens: [], notes: '' })
 
-export interface Guest {
-  name: string
-  child: boolean
-  dietary: DietaryAnswer
-  diet: Diet | null
-  allergens: Allergen[]
-  notes: string
-}
-
-export const emptyGuest = (): Guest => ({ name: '', child: false, dietary: '', diet: null, allergens: [], notes: '' })
+/** Grows or shrinks a list of guests, keeping what was already typed. */
+export const resize = (list: Guest[], count: number, kind: Guest['kind']): Guest[] =>
+  Array.from({ length: count }, (_, i) => list[i] ?? newGuest(kind))
 
 const hasDetails = (guest: Guest) => guest.diet !== null || guest.allergens.length > 0 || guest.notes.trim() !== ''
 
@@ -25,16 +14,3 @@ export const dietaryProblem = (guest: Guest): 'missing' | 'details' | null => {
   if (guest.dietary === 'some' && !hasDetails(guest)) return 'details'
   return null
 }
-
-/** One readable line per guest, in English so the sheet stays consistent. */
-export const describeGuest = (guest: Guest): string =>
-  [
-    guest.name,
-    guest.child ? 'child' : null,
-    guest.dietary === 'none' ? 'no dietary needs' : null,
-    guest.dietary === 'some' && guest.diet ? guest.diet : null,
-    guest.dietary === 'some' && guest.allergens.length ? `allergies/intolerances: ${guest.allergens.join(', ')}` : null,
-    guest.dietary === 'some' && guest.notes.trim() ? `notes: ${guest.notes.trim()}` : null,
-  ]
-    .filter(Boolean)
-    .join(' — ')

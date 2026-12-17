@@ -1,5 +1,8 @@
 import {
+  ArrowRight,
+  Bus,
   CalendarPlus,
+  MailCheck,
   Car,
   Church,
   Clock,
@@ -39,6 +42,9 @@ const text: Localized<{
   walk: string
   walkRoute: string
   openBar: { title: string; body: string }
+  rsvp: { label: string; title: string; body: string; cta: string }
+  inside: string
+  shuttle: string
   calendarTitle: string
   calendarBody: string
   google: string
@@ -63,6 +69,14 @@ const text: Localized<{
     walk: 'a piedi',
     walkRoute: 'Percorso a piedi',
     openBar: { title: 'Open bar', body: 'Open bar libero per tutto l’evento. Liberi di ordinare tutto.' },
+    rsvp: {
+      label: 'Entro il',
+      title: 'Conferma la presenza',
+      body: 'Inviaci la tua partecipazione entro questa data, con intolleranze e allergie.',
+      cta: 'Rispondi ora',
+    },
+    inside: 'All’interno della villa',
+    shuttle: 'Servizio navetta',
     calendarTitle: 'Segna la data',
     calendarBody: 'Aggiungi il matrimonio al tuo calendario.',
     google: 'Google Calendar',
@@ -87,6 +101,14 @@ const text: Localized<{
     walk: 'on foot',
     walkRoute: 'Walking route',
     openBar: { title: 'Open bar', body: 'Open bar for the whole event. Feel free to order anything you like.' },
+    rsvp: {
+      label: 'By',
+      title: 'Let us know you’re coming',
+      body: 'Send us your reply by this date, with any intolerances and allergies.',
+      cta: 'Reply now',
+    },
+    inside: 'Inside the villa grounds',
+    shuttle: 'Shuttle service',
     calendarTitle: 'Save the date',
     calendarBody: 'Add the wedding to your calendar.',
     google: 'Google Calendar',
@@ -96,6 +118,42 @@ const text: Localized<{
 
 const icons: Record<EventId, LucideIcon> = { ceremony: Church, reception: Wine, dance: Music, end: Moon }
 const venueOrder: VenueId[] = ['ceremony', 'reception']
+
+/** First step, before the day: the RSVP deadline, joined to the day by a dotted line. */
+function DeadlineStep() {
+  const { lang } = useLanguage()
+  const t = useT(text)
+  if (!isSet(wedding.rsvp.deadline)) return null
+
+  return (
+    <div className="relative grid grid-cols-[3rem_1fr] gap-6 pb-14 md:gap-8">
+      <span aria-hidden="true" className="absolute top-14 bottom-2 left-6 -translate-x-1/2 border-l-2 border-dotted border-primary/60" />
+      <motion.span
+        initial={{ scale: 0.6, opacity: 0 }}
+        whileInView={{ scale: 1, opacity: 1 }}
+        viewport={{ once: true, amount: 0.8 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+        className="relative z-10 grid size-12 place-items-center rounded-full border-2 border-dashed border-primary-strong bg-surface-alt text-primary-strong"
+      >
+        <MailCheck aria-hidden="true" className="size-5" strokeWidth={1.5} />
+      </motion.span>
+      <Reveal>
+        <p className="text-sm font-medium tracking-[0.2em] text-primary-strong uppercase">
+          {t.rsvp.label} <time dateTime={wedding.rsvp.deadline}>{formatLongDate(wedding.rsvp.deadline, lang)}</time>
+        </p>
+        <h3 className="mt-1 font-title text-4xl leading-tight md:text-5xl">{t.rsvp.title}</h3>
+        <p className="mt-2 max-w-md leading-relaxed text-ink/75">{t.rsvp.body}</p>
+        <a
+          href="#rsvp"
+          className="mt-3 inline-flex min-h-11 items-center gap-2 text-xs font-medium tracking-[0.18em] text-primary-strong uppercase underline-offset-4 hover:underline"
+        >
+          {t.rsvp.cta}
+          <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
+        </a>
+      </Reveal>
+    </div>
+  )
+}
 
 function Timeline() {
   const t = useT(text)
@@ -149,7 +207,7 @@ function Timeline() {
 function ParkingItem({ spot, venue, label }: { spot: ParkingSpot; venue: Venue; label: string }) {
   const { lang } = useLanguage()
   const t = useT(text)
-  const walk = venue.coords ? walkingEstimate(spot.coords, venue.coords) : null
+  const walk = venue.coords && !spot.shuttle ? walkingEstimate(spot.coords, venue.coords) : null
 
   return (
     <li className="rounded-2xl bg-surface-alt/70 p-4">
@@ -162,6 +220,22 @@ function ParkingItem({ spot, venue, label }: { spot: ParkingSpot; venue: Venue; 
           </p>
         )}
       </div>
+      {(spot.inside || spot.shuttle) && (
+        <div className="mt-2 flex flex-wrap gap-2">
+          {spot.inside && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs text-ink/80">
+              <SquareParking aria-hidden="true" className="size-3.5 text-primary-strong" strokeWidth={1.75} />
+              {t.inside}
+            </span>
+          )}
+          {spot.shuttle && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs text-ink/80">
+              <Bus aria-hidden="true" className="size-3.5 text-primary-strong" strokeWidth={1.75} />
+              {t.shuttle}
+            </span>
+          )}
+        </div>
+      )}
       {walk && (
         <p className="mt-1 flex items-center gap-1.5 text-sm text-ink/75">
           <Footprints aria-hidden="true" className="size-4 text-primary-strong" strokeWidth={1.75} />
@@ -178,7 +252,7 @@ function ParkingItem({ spot, venue, label }: { spot: ParkingSpot; venue: Venue; 
           <Navigation aria-hidden="true" className="size-4" strokeWidth={1.75} />
           {t.directions}
         </a>
-        {venue.coords && (
+        {walk && venue.coords && (
           <a
             href={walkingUrl(spot.coords, venue.coords)}
             target="_blank"
@@ -261,6 +335,7 @@ export function Day() {
 
   return (
     <Section id="day" eyebrow={t.eyebrow} title={t.title} intro={formatLongDate(wedding.date, lang)} tone="alt">
+      <DeadlineStep />
       <Timeline />
 
       <Reveal className="mt-12 flex items-start gap-5 rounded-3xl border border-accent/50 bg-surface p-6 md:items-center md:p-8">

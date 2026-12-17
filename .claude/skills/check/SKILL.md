@@ -14,7 +14,7 @@ description: Verify the wedding site before committing - build, project rules an
    - Motion: no new CSS keyframes when Motion can do it; scroll-linked effects check `useReducedMotion()`. Icon-only buttons have `aria-label`.
    - New sections are registered in `src/sections.tsx` and listed in `src/sectionOrder.ts`.
 3. Privacy: no phone numbers, emails, guest names or secrets in the diff (`git diff`). No IBAN in any file: `grep -rniE '\b[A-Z]{2}[0-9]{2}[A-Z0-9 ]{11,30}\b' src docs` must only match placeholders. `.env.local` is not staged. `index.html` still has the `noindex` robots meta.
-4. RSVP form: fields still match the columns listed in `docs/setup.md`; the honeypot `company` field is still there.
+4. RSVP form: fields in `src/lib/rsvp/format.ts` (`toFields`) still match the columns and the Apps Script in `docs/setup.md`; the honeypot `company` field is still there.
 5. Images in `public/images/` are under 300 KB: `find public/images -size +300k`.
 6. Layout at 375, 768, 1024 and 1440px wide, in both languages (Italian strings are longer), with the RSVP form opened (attending = yes, 2+ guests): no horizontal scroll, header does not wrap, touch targets at least 44px. Run `npm run build && npx vite preview`, then use a browser tool if one is available. Headless Chrome windows can't go below about 500px wide, so emulate phone widths with DevTools device metrics instead.
 

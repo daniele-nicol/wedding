@@ -2,9 +2,10 @@
 // Public repo: never put phone numbers, IBAN or guest names here.
 // The IBAN comes from VITE_IBAN at build time (see docs/setup.md).
 
+import type { RsvpAdapterId } from './lib/rsvp/index.ts'
+
 export type VenueId = 'ceremony' | 'reception'
 export type EventId = 'ceremony' | 'reception' | 'dance' | 'end'
-export type RsvpMode = 'form' | 'external'
 
 /** [latitude, longitude] */
 export type Coords = readonly [number, number]
@@ -22,6 +23,10 @@ export interface Place {
 export interface ParkingSpot {
   coords: Coords
   spaces?: number
+  /** Inside the venue grounds */
+  inside?: boolean
+  /** A shuttle runs from the car park */
+  shuttle?: boolean
 }
 
 export interface Venue extends Place {
@@ -44,17 +49,22 @@ export const wedding = {
     hero: { src: 'images/example-hero.jpg', width: 1920, height: 1280 },
     story: [
       { src: 'images/example-story-1.jpg', width: 1040, height: 1300 },
-      { src: 'images/example-story-2.jpg', width: 1400, height: 933 },
+      { src: 'images/example-story-2.jpg', width: 1400, height: 894 },
     ],
   } satisfies { hero: Photo; story: Photo[] },
   rsvp: {
     /** YYYY-MM-DD */
-    deadline: 'TODO',
-    /** 'form': the form on this site (answers go to Google Sheets). 'external': a button to externalUrl (e.g. the RSVP page of your matrimonio.com wedding site). */
-    mode: 'form' as RsvpMode,
+    deadline: '2027-08-31',
+    /** Where replies go (src/lib/rsvp): 'appsScript' = form → Google Sheet + email; 'matrimonioCom' = button to your matrimonio.com RSVP page */
+    adapter: 'appsScript' as RsvpAdapterId,
     /** Google Apps Script web app URL (see docs/setup.md) */
-    endpoint: 'TODO',
-    externalUrl: 'TODO',
+    appsScriptUrl: 'TODO',
+    /** RSVP page of your matrimonio.com wedding site */
+    matrimonioComUrl: 'TODO',
+    /** Put in every email subject: filter your mailbox on it */
+    emailTag: 'RSVP Matrimonio D&N',
+    maxAdults: 6,
+    maxChildren: 6,
   },
   venues: {
     ceremony: {
@@ -71,8 +81,8 @@ export const wedding = {
       name: 'Villa Mattioli',
       // TODO: confirm the street address with the villa
       address: 'Lesmo (MB)',
-      mapQuery: 'Villa Mattioli, Lesmo',
-      parking: [{ coords: [45.634332, 9.304739] }],
+      coords: [45.6354254, 9.3029579],
+      parking: [{ coords: [45.634332, 9.304739], inside: true, shuttle: true }],
     },
   } satisfies Record<VenueId, Venue>,
   /** Timeline of the day, in order. Add entries here and their text and icon in Day.tsx. */

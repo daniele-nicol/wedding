@@ -1,16 +1,20 @@
-import { Baby, BedDouble, Camera, Car, Martini, Plus, Route, Shirt, SquareParking, type LucideIcon } from 'lucide-react'
+import { Baby, BedDouble, Bus, Camera, Car, Martini, PencilLine, Plus, Route, Shirt, SquareParking, type LucideIcon } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useId, useState } from 'react'
 import { useT } from '../../i18n.tsx'
+import { formatLongDate } from '../../lib/format.ts'
+import { wedding } from '../../wedding.ts'
 import { easeOut } from '../ui/Reveal.tsx'
 import { Section } from '../ui/Section.tsx'
 
-type FaqId = 'travel' | 'route' | 'parking' | 'bar' | 'stay' | 'dress' | 'kids' | 'photos'
+type FaqId = 'travel' | 'route' | 'parking' | 'shuttle' | 'change' | 'bar' | 'stay' | 'dress' | 'kids' | 'photos'
 
 const icons: Record<FaqId, LucideIcon> = {
   travel: Car,
   route: Route,
   parking: SquareParking,
+  shuttle: Bus,
+  change: PencilLine,
   bar: Martini,
   stay: BedDouble,
   dress: Shirt,
@@ -34,6 +38,16 @@ const text: Record<'it' | 'en', { eyebrow: string; title: string; items: { id: F
         question: 'Dove parcheggio?',
         answer: 'Trovi i parcheggi di ogni luogo nella sezione “Il giorno”, con posti disponibili e indicazioni stradali.',
       },
+      {
+        id: 'shuttle',
+        question: 'C’è un servizio navetta?',
+        answer: 'Sì: a Villa Mattioli il parcheggio è all’interno della villa, con servizio navetta.',
+      },
+      {
+        id: 'change',
+        question: 'Posso modificare la mia risposta?',
+        answer: `Sì: invia di nuovo il modulo entro il ${formatLongDate(wedding.rsvp.deadline, 'it')}, terremo valida l’ultima risposta.`,
+      },
       { id: 'bar', question: 'Cosa si beve?', answer: 'Open bar libero per tutto l’evento. Liberi di ordinare tutto.' },
       { id: 'stay', question: 'Dove posso dormire?', answer: lorem },
       { id: 'dress', question: 'C’è un dress code?', answer: lorem },
@@ -51,6 +65,16 @@ const text: Record<'it' | 'en', { eyebrow: string; title: string; items: { id: F
         id: 'parking',
         question: 'Where can I park?',
         answer: 'You’ll find the car parks for each venue in “The day”, with spaces and directions.',
+      },
+      {
+        id: 'shuttle',
+        question: 'Is there a shuttle?',
+        answer: 'Yes: at Villa Mattioli the car park is inside the villa grounds, with a shuttle service.',
+      },
+      {
+        id: 'change',
+        question: 'Can I change my reply?',
+        answer: `Yes: send the form again by ${formatLongDate(wedding.rsvp.deadline, 'en')}, we will keep your latest reply.`,
       },
       { id: 'bar', question: 'What about drinks?', answer: 'Open bar for the whole event. Feel free to order anything you like.' },
       { id: 'stay', question: 'Where can I stay?', answer: lorem },

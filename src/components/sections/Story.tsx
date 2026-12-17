@@ -21,8 +21,8 @@ const text = {
     title: 'La nostra storia',
     ...lorem,
     alts: [
-      'Foto di esempio: due sposi abbracciati sotto il velo in un campo di grano',
-      'Foto di esempio: due sposi su un pontile in un lago di montagna',
+      'Foto di esempio: un mazzo di rose bianche con luci soffuse',
+      'Foto di esempio: una valle verde con cipressi e colline',
     ],
   },
   en: {
@@ -30,8 +30,8 @@ const text = {
     title: 'Our story',
     ...lorem,
     alts: [
-      'Example photo: a bride and groom embracing under the veil in a wheat field',
-      'Example photo: a bride and groom on a pier on a mountain lake',
+      'Example photo: a bouquet of white roses in soft light',
+      'Example photo: a green valley with cypress trees and hills',
     ],
   },
 }

@@ -1,6 +1,7 @@
 import { ExternalLink } from 'lucide-react'
 import { useLanguage, useT } from '../../i18n.tsx'
 import { formatLongDate, isSet } from '../../lib/format.ts'
+import { createRsvpAdapter } from '../../lib/rsvp/index.ts'
 import { wedding } from '../../wedding.ts'
 import { RsvpForm } from '../rsvp/RsvpForm.tsx'
 import { LinkButton } from '../ui/LinkButton.tsx'
@@ -27,13 +28,14 @@ const text = {
   },
 }
 
-function ExternalRsvp() {
+const adapter = createRsvpAdapter()
+
+function ExternalRsvp({ url, ready }: { url: string; ready: boolean }) {
   const t = useT(text)
-  const url = wedding.rsvp.externalUrl
 
   return (
     <div className="rounded-3xl border border-surface/15 p-8 md:p-12">
-      {isSet(url) ? (
+      {ready ? (
         <>
           <LinkButton href={url} icon={ExternalLink} variant="light" external className="min-h-12 px-10">
             {t.external}
@@ -64,7 +66,7 @@ export function Rsvp() {
 
   return (
     <Section id="rsvp" eyebrow={t.eyebrow} title={t.title} intro={intro} tone="dark">
-      {wedding.rsvp.mode === 'external' ? <ExternalRsvp /> : <RsvpForm />}
+      {adapter.kind === 'link' ? <ExternalRsvp url={adapter.url} ready={adapter.ready} /> : <RsvpForm adapter={adapter} />}
     </Section>
   )
 }
