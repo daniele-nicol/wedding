@@ -30,6 +30,9 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v6
       - run: npm run build -- --base="${{ steps.pages.outputs.base_path }}/"
+        env:
+          VITE_IBAN: ${{ secrets.VITE_IBAN }}
+          VITE_IBAN_HOLDER: ${{ secrets.VITE_IBAN_HOLDER }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

@@ -1,13 +1,14 @@
-/* All colors and fonts. Provisional palette: change values here only. */
+/* All colors and fonts. Wedding palette: "Wasabi Green" (olive, sage, ivory, soft gold). */
 @theme {
-  --color-primary: #c0603a;
-  --color-primary-strong: #a64b28;
-  --color-secondary: #d6b894;
-  --color-surface: #faf7f3;
-  --color-surface-alt: #f2eae2;
-  --color-accent: #b88a4e;
-  --color-ink: #3b2a20;
+  --color-primary: #7d8a5a; /* wasabi green */
+  --color-primary-strong: #4f5b36; /* deep olive: text and buttons on light backgrounds */
+  --color-secondary: #b5bd9a; /* sage: decoration, text only on ink */
+  --color-surface: #f8f6f0; /* ivory */
+  --color-surface-alt: #eceee2; /* pale sage */
+  --color-accent: #b7a676; /* soft gold: dividers and details */
+  --color-ink: #2f3626; /* green black: text and dark sections */
 
-  --font-title: Georgia, 'Times New Roman', serif;
-  --font-body: system-ui, sans-serif;
+  /* Loaded from Google Fonts in index.html */
+  --font-title: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
 }

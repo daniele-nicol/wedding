@@ -1,9 +1,18 @@
-import { content } from './content.ts'
+import { MotionConfig } from 'motion/react'
+import { Footer } from './components/layout/Footer.tsx'
+import { Header } from './components/layout/Header.tsx'
+import { LanguageProvider } from './i18n.tsx'
+import { sections } from './sections.tsx'
 
 export default function App() {
   return (
-    <main className="min-h-svh grid place-items-center p-6 text-center">
-      <h1 className="font-title text-4xl text-primary-strong">{content.couple}</h1>
-    </main>
+    <LanguageProvider>
+      {/* Honors the visitor's "reduce motion" setting for every animation */}
+      <MotionConfig reducedMotion="user">
+        <Header />
+        <main id="main">{sections}</main>
+        <Footer />
+      </MotionConfig>
+    </LanguageProvider>
   )
 }
