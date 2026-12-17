@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+@import './theme.css';
+
+@layer base {
+  html {
+    @apply motion-safe:scroll-smooth;
+  }
+  body {
+    @apply bg-surface text-ink font-body antialiased;
+  }
+}

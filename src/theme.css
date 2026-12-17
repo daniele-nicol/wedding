@@ -1,0 +1,13 @@
+/* All colors and fonts. Provisional palette: change values here only. */
+@theme {
+  --color-primary: #c0603a;
+  --color-primary-strong: #a64b28;
+  --color-secondary: #d6b894;
+  --color-surface: #faf7f3;
+  --color-surface-alt: #f2eae2;
+  --color-accent: #b88a4e;
+  --color-ink: #3b2a20;
+
+  --font-title: Georgia, 'Times New Roman', serif;
+  --font-body: system-ui, sans-serif;
+}
