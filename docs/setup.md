@@ -101,5 +101,7 @@ The form uses `no-cors`, so the site cannot read the script's response: it shows
 `public/images/example-*.jpg` are placeholders from Unsplash (free to use under the [Unsplash License](https://unsplash.com/license)). Replace them with your own photos (under 300 KB) and update `photos` in `src/wedding.ts` and the `alt` texts in `Hero.tsx` and `Story.tsx`.
 
 - `example-hero.jpg`: https://unsplash.com/photos/m9xr3qVI35g (Lake Como)
+- `example-hero-2.jpg`: https://unsplash.com/photos/a_Qd8cyg_Go (Bellagio, Lake Como)
+- `example-hero-3.jpg`: https://unsplash.com/photos/6o_DHz1kOTM (villa on Lake Como, cropped)
 - `example-story-1.jpg`: https://unsplash.com/photos/NIa30b7vVEs (white roses)
 - `example-story-2.jpg`: https://unsplash.com/photos/jBWvc-zHYkM (green valley)

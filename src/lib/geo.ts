@@ -14,10 +14,12 @@ export const distanceMeters = ([lat1, lng1]: Coords, [lat2, lng2]: Coords): numb
   return 2 * EARTH_RADIUS * Math.asin(Math.sqrt(a))
 }
 
-export const walkingEstimate = (from: Coords, to: Coords) => {
-  const meters = distanceMeters(from, to) * ROUTE_FACTOR
-  return { meters: Math.round(meters / 10) * 10, minutes: Math.max(1, Math.round(meters / WALK_METERS_PER_MINUTE)) }
-}
+export const walkingTime = (meters: number) => ({
+  meters: Math.round(meters / 10) * 10,
+  minutes: Math.max(1, Math.round(meters / WALK_METERS_PER_MINUTE)),
+})
+
+export const walkingEstimate = (from: Coords, to: Coords) => walkingTime(distanceMeters(from, to) * ROUTE_FACTOR)
 
 export const formatDistance = (meters: number, lang: Lang): string =>
   meters < 1000

@@ -2,8 +2,9 @@
 @import './theme.css';
 
 @layer base {
-  html {
-    @apply motion-safe:scroll-smooth;
+  /* Sections get focus after an in-page link: no outline on the whole block */
+  [tabindex='-1']:focus {
+    @apply outline-none;
   }
   body {
     @apply bg-surface font-body text-ink antialiased;

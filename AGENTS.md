@@ -9,7 +9,7 @@ Static one-page wedding website, hosted on GitHub Pages at https://daniele-nicol
 - No router, backend, state manager or component library
 
 ## Structure
-- `src/wedding.ts`: shared facts (names, date, photos, venues with coords and parking spots, day timeline, RSVP settings)
+- `src/wedding.ts`: shared facts (names, date, photos incl. the hero carousel, venues with coords and parking spots, day timeline, RSVP settings)
 - `src/i18n.tsx`: language context; `useT(text)` picks the current language
 - `src/sectionOrder.ts`: section ids, page order, section numbers, menu items
 - `src/sections.tsx`: section factory (`registry`, `createSection`)
@@ -17,8 +17,9 @@ Static one-page wedding website, hosted on GitHub Pages at https://daniele-nicol
 - `src/components/rsvp/`: RSVP form (numbered sections: details, attendance with adult/child steppers, guests, dietary needs, message), guest cards, dietary fields, form controls
 - `src/lib/rsvp/`: RSVP adapter layer (`createRsvpAdapter()`): `appsScript` (Google Sheet + tagged email), `matrimonioCom` (link only), `devLog` (dev only); submission types and field formatting
 - `src/components/layout/`: Header and Footer
-- `src/components/ui/`: shared pieces (Section, Reveal, LinkButton, MapEmbed, Countdown, LanguageSwitch)
+- `src/components/ui/`: shared pieces (Section with per-section icons, Reveal, LinkButton, MapEmbed, Countdown, LanguageSwitch, BackToTop)
 - `src/lib/format.ts`: `isSet`, dates, IBAN, asset and Google Maps URLs (`placeQuery`)
+- `src/lib/smoothScroll.ts`: slow eased scroll for every in-page `#id` link (`useSmoothAnchors` in `App.tsx`); no CSS `scroll-smooth`
 - `src/lib/calendar.ts`: Google Calendar link and `.ics` file
 - `src/lib/geo.ts`: walking distance estimates and walking route links
 - `src/theme.css`: all colors and fonts

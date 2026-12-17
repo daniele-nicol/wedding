@@ -27,6 +27,8 @@ export interface ParkingSpot {
   inside?: boolean
   /** A shuttle runs from the car park */
   shuttle?: boolean
+  /** Walking distance to the venue in meters, when known (otherwise estimated from coords) */
+  walkMeters?: number
 }
 
 export interface Venue extends Place {
@@ -46,12 +48,17 @@ export const wedding = {
   date: '2027-10-09T10:30:00+02:00',
   /** Example photos from Unsplash (see docs/setup.md): replace with your own, under 300 KB */
   photos: {
-    hero: { src: 'images/example-hero.jpg', width: 1920, height: 1280 },
+    /** Hero carousel, in order (landscape photos look best) */
+    hero: [
+      { src: 'images/example-hero.jpg', width: 1920, height: 1280 },
+      { src: 'images/example-hero-2.jpg', width: 1920, height: 1280 },
+      { src: 'images/example-hero-3.jpg', width: 1920, height: 1280 },
+    ],
     story: [
       { src: 'images/example-story-1.jpg', width: 1040, height: 1300 },
       { src: 'images/example-story-2.jpg', width: 1400, height: 894 },
     ],
-  } satisfies { hero: Photo; story: Photo[] },
+  } satisfies { hero: Photo[]; story: Photo[] },
   rsvp: {
     /** YYYY-MM-DD */
     deadline: '2027-08-31',
@@ -82,7 +89,7 @@ export const wedding = {
       // TODO: confirm the street address with the villa
       address: 'Lesmo (MB)',
       coords: [45.6354254, 9.3029579],
-      parking: [{ coords: [45.634332, 9.304739], inside: true, shuttle: true }],
+      parking: [{ coords: [45.634332, 9.304739], inside: true, shuttle: true, walkMeters: 200 }],
     },
   } satisfies Record<VenueId, Venue>,
   /** Timeline of the day, in order. Add entries here and their text and icon in Day.tsx. */

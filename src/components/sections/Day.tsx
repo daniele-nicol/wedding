@@ -21,7 +21,7 @@ import { useRef } from 'react'
 import { useLanguage, useT, type Localized } from '../../i18n.tsx'
 import { googleCalendarUrl, icsDataUrl } from '../../lib/calendar.ts'
 import { directionsUrl, formatLongDate, isSet, mapLinkUrl, placeQuery } from '../../lib/format.ts'
-import { coordsQuery, formatDistance, walkingEstimate, walkingUrl } from '../../lib/geo.ts'
+import { coordsQuery, formatDistance, walkingEstimate, walkingTime, walkingUrl } from '../../lib/geo.ts'
 import { wedding, type EventId, type ParkingSpot, type Venue, type VenueId } from '../../wedding.ts'
 import { LinkButton } from '../ui/LinkButton.tsx'
 import { MapEmbed } from '../ui/MapEmbed.tsx'
@@ -207,7 +207,11 @@ function Timeline() {
 function ParkingItem({ spot, venue, label }: { spot: ParkingSpot; venue: Venue; label: string }) {
   const { lang } = useLanguage()
   const t = useT(text)
-  const walk = venue.coords && !spot.shuttle ? walkingEstimate(spot.coords, venue.coords) : null
+  const walk = spot.walkMeters
+    ? walkingTime(spot.walkMeters)
+    : venue.coords && !spot.shuttle
+      ? walkingEstimate(spot.coords, venue.coords)
+      : null
 
   return (
     <li className="rounded-2xl bg-surface-alt/70 p-4">
@@ -273,7 +277,11 @@ function VenueCard({ id, venue, time }: { id: VenueId; venue: Venue; time: strin
   const query = placeQuery(venue)
 
   return (
-    <article className="flex w-full flex-col overflow-hidden rounded-3xl bg-surface shadow-[0_1px_0_0] shadow-ink/5">
+    <motion.article
+      whileHover={{ y: -6 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+      className="flex w-full flex-col overflow-hidden rounded-3xl bg-surface shadow-[0_1px_0_0] shadow-ink/5 motion-safe:transition-shadow hover:shadow-[0_24px_48px_-24px] hover:shadow-ink/25"
+    >
       <MapEmbed place={venue} />
       <div className="flex flex-1 flex-col p-6 md:p-8">
         <p className="flex items-center justify-between text-xs tracking-[0.3em] text-primary-strong uppercase">
@@ -313,7 +321,7 @@ function VenueCard({ id, venue, time }: { id: VenueId; venue: Venue; time: strin
           </ul>
         </div>
       </div>
-    </article>
+    </motion.article>
   )
 }
 

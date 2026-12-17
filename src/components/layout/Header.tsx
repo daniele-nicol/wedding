@@ -1,5 +1,5 @@
-import { Menu, X } from 'lucide-react'
-import { AnimatePresence, motion } from 'motion/react'
+import { ArrowRight, MailOpen, Menu, X } from 'lucide-react'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useT, type Localized } from '../../i18n.tsx'
 import { navItems, type NavId } from '../../sectionOrder.ts'
@@ -29,6 +29,9 @@ export function Header() {
   const t = useT(text)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll()
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -85,8 +88,9 @@ export function Header() {
           <LanguageSwitch />
           <a
             href="#rsvp"
-            className={`hidden min-h-11 items-center rounded-full px-6 text-xs font-medium tracking-[0.18em] uppercase sm:inline-flex motion-safe:transition-colors ${solid ? 'bg-primary-strong text-surface hover:bg-ink' : 'bg-surface text-ink hover:bg-secondary'}`}
+            className={`hidden min-h-11 items-center gap-2 rounded-full px-6 text-xs font-medium tracking-[0.18em] uppercase sm:inline-flex motion-safe:transition-colors ${solid ? 'bg-primary-strong text-surface hover:bg-ink' : 'bg-surface text-ink hover:bg-secondary'}`}
           >
+            <MailOpen aria-hidden="true" className="size-4" strokeWidth={1.5} />
             {t.rsvp}
           </a>
           <button
@@ -105,6 +109,13 @@ export function Header() {
           </button>
         </div>
       </div>
+
+      {/* Reading progress */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: reduce ? scrollYProgress : progress }}
+        className={`absolute inset-x-0 bottom-0 h-px origin-left bg-primary motion-safe:transition-opacity ${solid && !menuOpen ? 'opacity-100' : 'opacity-0'}`}
+      />
 
       <AnimatePresence>
         {menuOpen && (
@@ -128,9 +139,14 @@ export function Header() {
                   <a
                     href={`#${id}`}
                     onClick={close}
-                    className="flex min-h-14 items-center border-b border-ink/10 font-title text-4xl font-light"
+                    className="group flex min-h-14 items-center justify-between border-b border-ink/10 font-title text-4xl font-light"
                   >
                     {t.nav[id]}
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="size-5 text-primary-strong motion-safe:transition-transform group-hover:translate-x-1"
+                      strokeWidth={1.25}
+                    />
                   </a>
                 </motion.li>
               ))}

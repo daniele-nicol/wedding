@@ -20,19 +20,13 @@ const text = {
     eyebrow: 'Noi',
     title: 'La nostra storia',
     ...lorem,
-    alts: [
-      'Foto di esempio: un mazzo di rose bianche con luci soffuse',
-      'Foto di esempio: una valle verde con cipressi e colline',
-    ],
+    alts: ['Foto di esempio: un mazzo di rose bianche con luci soffuse', 'Foto di esempio: una valle verde con cipressi e colline'],
   },
   en: {
     eyebrow: 'Us',
     title: 'Our story',
     ...lorem,
-    alts: [
-      'Example photo: a bouquet of white roses in soft light',
-      'Example photo: a green valley with cypress trees and hills',
-    ],
+    alts: ['Example photo: a bouquet of white roses in soft light', 'Example photo: a green valley with cypress trees and hills'],
   },
 }
 
@@ -57,7 +51,7 @@ export function Story() {
               width={first.width}
               height={first.height}
               loading="lazy"
-              className="aspect-[3/4] w-full rounded-3xl object-cover"
+              className="aspect-[3/4] w-full rounded-3xl object-cover motion-safe:transition-transform motion-safe:duration-[1.2s] motion-safe:ease-out hover:scale-[1.03]"
             />
           </Reveal>
         )}
@@ -70,7 +64,7 @@ export function Story() {
                 width={second.width}
                 height={second.height}
                 loading="lazy"
-                className="aspect-[4/5] w-full rounded-3xl object-cover md:aspect-[4/3]"
+                className="aspect-[4/5] w-full rounded-3xl object-cover motion-safe:transition-transform motion-safe:duration-[1.2s] motion-safe:ease-out hover:scale-[1.03] md:aspect-[4/3]"
               />
             </Reveal>
           </motion.div>
