@@ -41,6 +41,8 @@ export interface Photo {
   height: number
 }
 
+export type HotelArea = 'near' | 'monza' | 'milan'
+
 export const wedding = {
   partners: ['Daniele', 'Nicol'],
   monogram: 'D & N',
@@ -75,6 +77,7 @@ export const wedding = {
     matrimonioComUrl: 'TODO',
     /** Put in every email subject: filter your mailbox on it */
     emailTag: 'RSVP Matrimonio D&N',
+    /** Largest number in the form dropdowns: adults, and each children's age group */
     maxAdults: 6,
     maxChildren: 6,
   },
@@ -104,4 +107,23 @@ export const wedding = {
     { id: 'dance', time: '19:00', venue: 'reception' },
     { id: 'end', time: '23:00', venue: 'reception' },
   ] satisfies { id: EventId; time: string; venue: VenueId }[],
+  /** Approximate road distances, used in the FAQ (Milan = Milano Centrale station, the handiest starting point) */
+  travel: {
+    milanCentraleKm: 25,
+    milanCentraleMinutes: 35,
+    monzaKm: 9,
+    churchToVillaKm: 26,
+    churchToVillaMinutes: 35,
+  },
+  /** Suggested hotels (FAQ "Where can I stay?"): large, well-known hotels; links open Google Maps */
+  hotels: [
+    { name: 'Cosmo Hotel Torri', town: 'Vimercate', area: 'near' },
+    { name: 'Best Western Plus BorgoLecco Hotel', town: 'Arcore', area: 'near' },
+    { name: 'Hotel de la Ville', town: 'Monza', area: 'monza' },
+    { name: 'Hyatt Centric Milan Centrale', town: 'Milano', area: 'milan' },
+    { name: 'Excelsior Hotel Gallia', town: 'Milano', area: 'milan' },
+    { name: 'B&B Hotel Milano Central Station', town: 'Milano', area: 'milan' },
+  ] satisfies { name: string; town: string; area: HotelArea }[],
+  /** Shared album where guests view, pick and upload their photos */
+  photosCloudUrl: 'TODO',
 } as const

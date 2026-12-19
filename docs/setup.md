@@ -100,7 +100,7 @@ function sendEmail(tag, data) {
 }
 ```
 
-Columns: `submittedAt`, `lang`, `name`, `email`, `attending`, `adults`, `children`, `guests` (one line per guest: name, adult or child with age range, "no dietary needs" or their diet, allergies/intolerances and notes), `dietary` (only guests with needs: ready for the caterer), `message`.
+Columns: `submittedAt`, `lang`, `name`, `email`, `attending`, `adults` (10 years and over, replier included), `children` (total), `childrenUnder3`, `children3to9`, `guests` (one line per guest: name, adult or child with age group, "no dietary needs" or their diet, allergies/intolerances and notes), `dietary` (only guests with needs: ready for the caterer), `message`.
 
 The form uses `no-cors`, so the site cannot read the script's response: it shows "thank you" once the request is delivered. Check the sheet or the mailbox to confirm.
 

@@ -17,6 +17,9 @@ export const emailAdapter = (to: string, tag: string): RsvpAdapter => ({
   opensMailApp: true,
   send: async (submission) => {
     if (submission.honeypot) return
-    window.location.href = mailtoUrl(to, mailSubject(submission, tag), mailBody(submission))
+    // A link click (still inside the guest's tap) opens the mail app reliably on phones and desktops
+    const link = document.createElement('a')
+    link.href = mailtoUrl(to, mailSubject(submission, tag), mailBody(submission))
+    link.click()
   },
 })

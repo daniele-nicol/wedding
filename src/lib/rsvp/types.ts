@@ -1,6 +1,7 @@
 export const diets = ['vegetarian', 'vegan', 'pescatarian'] as const
 export const allergens = ['gluten', 'lactose', 'eggs', 'nuts', 'peanuts', 'fish', 'shellfish', 'soy', 'sesame'] as const
-export const childAges = ['0-3', '4-12', '13+'] as const
+/** Children's age groups asked in the form; from 10 years old guests count as adults */
+export const childAges = ['0-2', '3-9'] as const
 
 export type Diet = (typeof diets)[number]
 export type Allergen = (typeof allergens)[number]
@@ -27,7 +28,10 @@ export interface RsvpSubmission {
   email: string
   attending: boolean
   adults: number
+  /** All children, then split by age group */
   children: number
+  childrenUnder3: number
+  children3to9: number
   guests: Guest[]
   message: string
   /** Spam trap: bots fill it, people never see it */

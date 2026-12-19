@@ -1,6 +1,6 @@
 import { ArrowRight, MailOpen, Menu, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { useT, type Localized } from '../../i18n.tsx'
 import { navItems, type NavId } from '../../sectionOrder.ts'
 import { wedding } from '../../wedding.ts'
@@ -49,7 +49,24 @@ export function Header() {
   }, [menuOpen])
 
   const solid = scrolled || menuOpen
-  const close = () => setMenuOpen(false)
+  /**
+   * Menu links: the page is locked while the menu is open, and a smooth scroll started
+   * while the menu is still closing gets cancelled. Scroll once the menu has gone.
+   */
+  const pending = useRef<HTMLElement | null>(null)
+  const go = (event: MouseEvent<HTMLAnchorElement>) => {
+    const hash = event.currentTarget.hash
+    const target = hash ? document.getElementById(hash.slice(1)) : null
+    setMenuOpen(false)
+    if (!target) return
+    event.preventDefault()
+    history.pushState(null, '', hash)
+    pending.current = target
+  }
+  const scrollToPending = () => {
+    pending.current?.scrollIntoView()
+    pending.current = null
+  }
 
   return (
     <header
@@ -107,7 +124,7 @@ export function Header() {
         </div>
       </div>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={scrollToPending}>
         {menuOpen && (
           <motion.nav
             id="mobile-menu"
@@ -128,7 +145,7 @@ export function Header() {
                 >
                   <a
                     href={`#${id}`}
-                    onClick={close}
+                    onClick={go}
                     className="group flex min-h-14 items-center justify-between border-b border-ink/10 font-title text-4xl font-light"
                   >
                     {t.nav[id]}
@@ -143,7 +160,7 @@ export function Header() {
               <li className="mt-10">
                 <a
                   href="#rsvp"
-                  onClick={close}
+                  onClick={go}
                   className="inline-flex min-h-12 items-center rounded-full bg-primary-strong px-8 text-xs font-medium tracking-[0.18em] text-surface uppercase"
                 >
                   {t.rsvp}

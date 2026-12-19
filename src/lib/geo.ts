@@ -28,5 +28,8 @@ export const formatDistance = (meters: number, lang: Lang): string =>
 
 export const coordsQuery = ([lat, lng]: Coords): string => `${lat},${lng}`
 
+export const drivingUrl = (from: Coords, to: Coords): string =>
+  `https://www.google.com/maps/dir/?api=1&origin=${coordsQuery(from)}&destination=${coordsQuery(to)}&travelmode=driving`
+
 export const walkingUrl = (from: Coords, to: Coords): string =>
   `https://www.google.com/maps/dir/?api=1&origin=${coordsQuery(from)}&destination=${coordsQuery(to)}&travelmode=walking`

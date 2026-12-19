@@ -1,4 +1,4 @@
-import { Baby, Check, Heart, LoaderCircle, Mail, MailCheck, Send, Users, X } from 'lucide-react'
+import { Baby, Check, Heart, LoaderCircle, Mail, MailCheck, Send, Smile, Users, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useLanguage, useT } from '../../i18n.tsx'
@@ -7,11 +7,10 @@ import { wedding } from '../../wedding.ts'
 import { buttonBase } from '../ui/LinkButton.tsx'
 import { easeOut } from '../ui/Reveal.tsx'
 import { DietaryFields } from './DietaryFields.tsx'
-import { Chip, ChipGroup, Field, TextArea, TextInput } from './fields.tsx'
+import { Chip, ChipGroup, CountSelect, Field, TextArea, TextInput } from './fields.tsx'
 import { FormSection } from './FormSection.tsx'
 import { GuestCard } from './GuestCard.tsx'
 import { dietaryProblem, newGuest, resize } from './guest.ts'
-import { Stepper } from './Stepper.tsx'
 
 const text = {
   it: {
@@ -22,7 +21,7 @@ const text = {
       food: 'Intolleranze e allergie',
       message: 'Un messaggio',
     },
-    guestsHint: 'Scrivi il nome di ogni persona; per i bambini indica anche l’età, così prepariamo seggioloni e menù adatti.',
+    guestsHint: 'Scrivi il nome di ogni persona che viene con te.',
     foodHint: 'Per ogni ospite indicaci intolleranze, allergie o preferenze alimentari: è importante per preparare il menù in sicurezza.',
     name: 'Nome e cognome',
     email: 'Email',
@@ -31,11 +30,11 @@ const text = {
     yes: 'Sì, ci sarò',
     no: 'Purtroppo no',
     adults: 'Adulti',
-    adultsHint: 'Te compreso.',
-    children: 'Bambini',
-    childrenHint: 'Fino a 17 anni.',
-    less: 'Uno in meno',
-    more: 'Uno in più',
+    adultsHint: 'Te compreso, dai 10 anni in su.',
+    babies: 'Bambini sotto i 3 anni',
+    babiesHint: 'Per seggioloni e pappe.',
+    kids: 'Bambini 3–9 anni',
+    kidsHint: 'Per il menù bimbi e l’animazione.',
     you: 'Tu',
     adult: 'Adulto',
     child: 'Bambino',
@@ -58,7 +57,7 @@ const text = {
       food: 'Intolerances and allergies',
       message: 'A message',
     },
-    guestsHint: 'Write each person’s name; for children add their age too, so we can prepare high chairs and suitable menus.',
+    guestsHint: 'Write the name of each person coming with you.',
     foodHint: 'For each guest, tell us about any intolerances, allergies or dietary preferences: it matters for preparing the menu safely.',
     name: 'Full name',
     email: 'Email',
@@ -67,11 +66,11 @@ const text = {
     yes: 'Yes, I’ll be there',
     no: 'Sadly, no',
     adults: 'Adults',
-    adultsHint: 'Including you.',
-    children: 'Children',
-    childrenHint: 'Up to 17 years old.',
-    less: 'One less',
-    more: 'One more',
+    adultsHint: 'Including you, aged 10 and over.',
+    babies: 'Children under 3',
+    babiesHint: 'For high chairs and baby food.',
+    kids: 'Children aged 3–9',
+    kidsHint: 'For the kids’ menu and entertainment.',
     you: 'You',
     adult: 'Adult',
     child: 'Child',
@@ -98,7 +97,9 @@ export function RsvpForm({ adapter }: { adapter: Extract<RsvpAdapter, { kind: 's
   const [email, setEmail] = useState('')
   const [attending, setAttending] = useState<Attending>('')
   const [adults, setAdults] = useState<Guest[]>([newGuest('adult')])
-  const [children, setChildren] = useState<Guest[]>([])
+  const [babies, setBabies] = useState<Guest[]>([])
+  const [kids, setKids] = useState<Guest[]>([])
+  const children = [...babies, ...kids]
   const [message, setMessage] = useState('')
   const [honeypot, setHoneypot] = useState('')
   const [status, setStatus] = useState<Status>('idle')
@@ -116,7 +117,8 @@ export function RsvpForm({ adapter }: { adapter: Extract<RsvpAdapter, { kind: 's
   const update = (index: number, guest: Guest) => {
     if (index < adults.length)
       setAdults((list) => list.map((g, i) => (i === index ? { ...guest, name: i === 0 ? g.name : guest.name } : g)))
-    else setChildren((list) => list.map((g, i) => (i === index - adults.length ? guest : g)))
+    else if (index < adults.length + babies.length) setBabies((list) => list.map((g, i) => (i === index - adults.length ? guest : g)))
+    else setKids((list) => list.map((g, i) => (i === index - adults.length - babies.length ? guest : g)))
   }
 
   const reset = () => {
@@ -124,7 +126,8 @@ export function RsvpForm({ adapter }: { adapter: Extract<RsvpAdapter, { kind: 's
     setEmail('')
     setAttending('')
     setAdults([newGuest('adult')])
-    setChildren([])
+    setBabies([])
+    setKids([])
     setMessage('')
     setShowErrors(false)
     setStatus('idle')
@@ -152,6 +155,8 @@ export function RsvpForm({ adapter }: { adapter: Extract<RsvpAdapter, { kind: 's
         attending: coming,
         adults: adults.length,
         children: children.length,
+        childrenUnder3: babies.length,
+        children3to9: kids.length,
         guests: coming ? everyone : [],
         message,
         honeypot,
@@ -243,9 +248,9 @@ export function RsvpForm({ adapter }: { adapter: Extract<RsvpAdapter, { kind: 's
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.4, ease: easeOut }}
-                className="-mx-2 grid gap-4 overflow-hidden px-2 pb-1 sm:grid-cols-2"
+                className="-mx-2 grid gap-4 overflow-hidden px-2 pb-1 md:grid-cols-3"
               >
-                <Stepper
+                <CountSelect
                   label={t.adults}
                   hint={t.adultsHint}
                   icon={Users}
@@ -253,19 +258,24 @@ export function RsvpForm({ adapter }: { adapter: Extract<RsvpAdapter, { kind: 's
                   min={1}
                   max={wedding.rsvp.maxAdults}
                   onChange={(n) => setAdults((list) => resize(list, n, 'adult'))}
-                  decreaseLabel={`${t.adults}: ${t.less}`}
-                  increaseLabel={`${t.adults}: ${t.more}`}
                 />
-                <Stepper
-                  label={t.children}
-                  hint={t.childrenHint}
+                <CountSelect
+                  label={t.babies}
+                  hint={t.babiesHint}
                   icon={Baby}
-                  value={children.length}
+                  value={babies.length}
                   min={0}
                   max={wedding.rsvp.maxChildren}
-                  onChange={(n) => setChildren((list) => resize(list, n, 'child'))}
-                  decreaseLabel={`${t.children}: ${t.less}`}
-                  increaseLabel={`${t.children}: ${t.more}`}
+                  onChange={(n) => setBabies((list) => resize(list, n, 'child', '0-2'))}
+                />
+                <CountSelect
+                  label={t.kids}
+                  hint={t.kidsHint}
+                  icon={Smile}
+                  value={kids.length}
+                  min={0}
+                  max={wedding.rsvp.maxChildren}
+                  onChange={(n) => setKids((list) => resize(list, n, 'child', '3-9'))}
                 />
               </motion.div>
             )}
@@ -284,13 +294,7 @@ export function RsvpForm({ adapter }: { adapter: Extract<RsvpAdapter, { kind: 's
         <div className="grid gap-4 md:grid-cols-2">
           {everyone.map((guest, index) =>
             index === 0 ? null : (
-              <GuestCard
-                key={`${guest.kind}-${index}`}
-                id={`guest-${index}`}
-                label={label(guest, index)}
-                guest={guest}
-                onChange={(g) => update(index, g)}
-              />
+              <GuestCard key={`${guest.kind}-${index}`} label={label(guest, index)} guest={guest} onChange={(g) => update(index, g)} />
             ),
           )}
         </div>

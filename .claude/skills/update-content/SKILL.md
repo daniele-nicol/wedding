@@ -6,7 +6,7 @@ description: Change wedding details or site copy (date, times, venues, addresses
 # Update content
 
 Where things live:
-- `src/wedding.ts`: facts shared by both languages: names, `date` (ceremony start, ISO with offset), `photos`, `rsvp` (`deadline`, `adapter`, `appsScriptUrl`, `matrimonioComUrl`, `emailTag`, `maxAdults`, `maxChildren`), `venues` (name, address, optional `coords` and `mapQuery`, `parking` list of `{ coords, spaces?, inside?, shuttle? }`), `schedule` (the day timeline: time and venue).
+- `src/wedding.ts`: facts shared by both languages: names, `date` (ceremony start, ISO with offset), `photos`, `rsvp` (`deadline`, `adapter`, `appsScriptUrl`, `matrimonioComUrl`, `emailTag`, `maxAdults`, `maxChildren`), `venues` (name, address, optional `coords` and `mapQuery`, `parking` list of `{ coords, spaces?, inside?, shuttle? }`), `schedule` (the day timeline: time and venue), `travel` (approximate road distances shown in the FAQ), `photosCloudUrl` (shared photo album; its FAQ link appears once set).
 - RSVP form: every guest must answer the food question (`dietary`: none / some); with "some" they must pick a diet, an allergen or write a note. Keep this rule when editing `rsvp/`.
 - Coordinates are `[lat, lng]` numbers, e.g. `[45.81665, 9.236981]`. Setting a venue's `coords` turns on the walking distance and walking route from each of its car parks.
 - A new timeline entry needs: an id in `EventId`, an entry in `schedule`, its title and text in both languages and an icon in `sections/Day.tsx`.

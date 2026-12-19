@@ -13,8 +13,8 @@ Static one-page wedding website, hosted on GitHub Pages at https://daniele-nicol
 - `src/i18n.tsx`: language context; `useT(text)` picks the current language
 - `src/sectionOrder.ts`: section ids, page order, section numbers, menu items
 - `src/sections.tsx`: section factory (`registry`, `createSection`)
-- `src/components/sections/`: one component per section (Hero, Story, Day, Rsvp, Gifts, Faq)
-- `src/components/rsvp/`: RSVP form (numbered sections: details, attendance with adult/child steppers, guests, dietary needs, message), guest cards, dietary fields, form controls
+- `src/components/sections/`: one component per section (Hero, Intro, Story, Day, Rsvp, Gifts, Faq; Hero and Intro have no number or menu entry)
+- `src/components/rsvp/`: RSVP form (numbered sections: details, attendance with dropdowns for adults, children under 3 and children 3–9, guests, dietary needs, message), guest cards, dietary fields, form controls
 - `src/lib/rsvp/`: RSVP adapter layer (`createRsvpAdapter()`): `email` (opens the guest's mail app, to `VITE_RSVP_EMAIL`), `appsScript` (Google Sheet + tagged email), `matrimonioCom` (link only), `devLog` (dev only); submission types and field formatting
 - `src/components/layout/`: Header and Footer
 - `src/components/ui/`: shared pieces (Section with per-section icons, Reveal, LinkButton, MapEmbed, Countdown, LanguageSwitch, BackToTop)

@@ -1,5 +1,5 @@
-import type { LucideIcon } from 'lucide-react'
-import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from 'react'
+import { ChevronDown, type LucideIcon } from 'lucide-react'
+import { useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react'
 
 // Form controls for the dark RSVP section.
 
@@ -53,5 +53,48 @@ export function ChipGroup({ legend, children }: { legend: string; children: Reac
       <legend className="text-xs tracking-[0.25em] text-surface/70 uppercase">{legend}</legend>
       <div className="mt-3 flex flex-wrap gap-2">{children}</div>
     </fieldset>
+  )
+}
+
+interface CountSelectProps {
+  label: string
+  hint?: string
+  icon: LucideIcon
+  value: number
+  min: number
+  max: number
+  onChange: (value: number) => void
+}
+
+/** Dropdown to pick how many people (min to max). */
+export function CountSelect({ label, hint, icon: Icon, value, min, max, onChange }: CountSelectProps) {
+  const id = useId()
+  return (
+    <div className="rounded-2xl border border-surface/15 p-5">
+      <label htmlFor={id} className="flex items-center gap-2 text-xs tracking-[0.25em] text-surface/70 uppercase">
+        <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} />
+        {label}
+      </label>
+      <div className="relative mt-3">
+        <select
+          id={id}
+          value={value}
+          onChange={(e) => onChange(Number(e.target.value))}
+          className="min-h-12 w-full cursor-pointer appearance-none rounded-none border-0 border-b border-surface/30 bg-transparent py-2 pr-10 font-title text-4xl leading-none text-surface lining-nums tabular-nums focus:border-secondary focus:outline-none"
+        >
+          {Array.from({ length: max - min + 1 }, (_, i) => min + i).map((n) => (
+            <option key={n} value={n} className="bg-ink font-body text-base text-surface">
+              {n}
+            </option>
+          ))}
+        </select>
+        <ChevronDown
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-1 size-5 -translate-y-1/2 text-surface/70"
+          strokeWidth={1.5}
+        />
+      </div>
+      {hint && <p className="mt-3 text-sm text-surface/60">{hint}</p>}
+    </div>
   )
 }
